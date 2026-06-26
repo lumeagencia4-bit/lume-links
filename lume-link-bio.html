@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lume Marketing Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E2C97E;
+      --gold-dark: #9A7A2E;
+      --black: #0A0A0A;
+      --surface: #111111;
+      --surface2: #1A1A1A;
+      --text: #F5F0E8;
+      --text-muted: #8A8070;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body {
+      padding: 48px 24px 64px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Logo area ── */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 36px;
+    }
+
+    .logo-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 48px;
+      letter-spacing: 0.35em;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 45%, var(--gold) 70%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto 28px;
+    }
+
+    /* ── Tagline ── */
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 17px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 48px;
+      padding: 0 8px;
+    }
+
+    .tagline em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+
+    /* ── WhatsApp buttons ── */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 18px 22px;
+      background: var(--surface2);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-wa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-wa:hover {
+      border-color: rgba(201, 168, 76, 0.6);
+      background: #1E1E1E;
+      transform: translateY(-2px);
+    }
+
+    .btn-wa:hover::before { opacity: 1; }
+
+    .btn-wa:active { transform: translateY(0); }
+
+    .wa-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wa-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--black);
+    }
+
+    .btn-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .btn-action {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .btn-arrow {
+      color: var(--gold-dark);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-wa:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    }
+
+    .footer-text {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ── Ambient glow ── */
+    .glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="container">
+
+    <div class="logo-wrap">
+      <div class="logo-wordmark">LUME</div>
+      <div class="logo-sub">Marketing Digital</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="tagline">
+      Estratégia que <em>ilumina</em> marcas.<br />
+      Resultados que movem negócios.
+    </p>
+
+    <div class="section-label">Fale com nossa equipe</div>
+
+    <div class="buttons">
+
+      <a class="btn-wa"
+         href="https://wa.me/5581981472889"
+         target="_blank"
+         rel="noopener noreferrer">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.535 5.862L.057 23.428a.5.5 0 0 0 .515.572l5.701-1.494A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.898 9.898 0 0 1-5.022-1.366l-.36-.214-3.733.978.998-3.642-.235-.374A9.862 9.862 0 0 1 2.1 12C2.1 6.534 6.534 2.1 12 2.1S21.9 6.534 21.9 12 17.466 21.9 12 21.9z"/>
+          </svg>
+        </div>
+        <div class="btn-info">
+          <span class="btn-name">Marcos Polo</span>
+          <span class="btn-action">Iniciar conversa no WhatsApp</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-wa"
+         href="https://wa.me/5581986701755"
+         target="_blank"
+         rel="noopener noreferrer">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.535 5.862L.057 23.428a.5.5 0 0 0 .515.572l5.701-1.494A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.898 9.898 0 0 1-5.022-1.366l-.36-.214-3.733.978.998-3.642-.235-.374A9.862 9.862 0 0 1 2.1 12C2.1 6.534 6.534 2.1 12 2.1S21.9 6.534 21.9 12 17.466 21.9 12 21.9z"/>
+          </svg>
+        </div>
+        <div class="btn-info">
+          <span class="btn-name">Karol</span>
+          <span class="btn-action">Iniciar conversa no WhatsApp</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+    </div>
+
+    <div class="footer">
+      <div class="footer-line"></div>
+      <span class="footer-text">Luz · União · Movimento · Estratégia</span>
+    </div>
+
+  </div>
+</body>
+</html>
